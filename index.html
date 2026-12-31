@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mattarella bingo</title>
+<meta name="claude:search" content="Un bingo per il discorso di fine anno del Presidente della Repubblica. Quasi centomila cartelle numerate da 16 caselle: ogni giocatore ne riceve una a caso o ne scrive il numero, tocca le parole e i momenti che riconosce e punta a quaterna o tombola. Marmo bianco su rosso, con busti in nicchia. Tombola, buzzword bingo, gioco di Capodanno.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Alegreya+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8f2a20;--deep:#6b1c15;--marble:#f7f3ec;--ink:#2a1512;--green:#1f6b45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--marble);color-scheme:light;font:500 17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+main,footer{max-width:620px;margin:auto;padding:0 16px}
+button{font:700 17px/1.1 "Alegreya Sans",system-ui,sans-serif;min-height:44px;border:0;border-radius:4px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);text-align:center}
+header svg{display:block;width:100%;height:clamp(96px,20vw,150px)}
+h1{font-size:clamp(32px,8vw,48px);padding:18px 16px 4px}
+.sub{margin:0;padding:0 16px 14px}
+</style>
+<header>
+<svg viewBox="0 0 620 130" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Busti di marmo in una galleria">
+<defs>
+<g id="n"><path d="M-46 130V52a46 46 0 0 1 92 0v78z" fill="#4d110c"/><path d="M-46 130V52a46 46 0 0 1 46-46C-22 14-32 32-32 56v74z" fill="#3a0b07"/></g>
+<g id="b"><path d="M-16 130v-12h32v12z" fill="#d8cfc0"/><path d="M-34 118c0-22 12-30 24-33V70h20v15c12 3 24 11 24 33z" fill="#f7f3ec"/><path d="M10 70v15c12 3 24 11 24 33H12C16 104 8 92 2 88z" fill="#cfc4b3"/><path d="M-18 48c0-16 8-24 18-24s18 8 18 24c0 17-8 30-18 30s-18-13-18-30z" fill="#f7f3ec"/><path d="M4 24c9 2 14 10 14 24 0 17-8 30-18 30 9-8 11-34 4-54z" fill="#cfc4b3"/></g>
+</defs>
+<rect y="124" width="620" height="6" fill="#d8cfc0"/>
+<g transform="translate(70)"><use href="#n"/><use href="#b"/><path d="M-20 44c-2-18 8-26 20-26s22 8 20 26c-6-10-10-12-20-12s-14 2-20 12z" fill="#e6ddcf"/></g>
+<g transform="translate(190)"><use href="#n"/><use href="#b"/><path d="M-15 58c2 26 8 34 15 34s13-8 15-34c-8 8-22 8-30 0z" fill="#e6ddcf"/></g>
+<g transform="translate(310)"><use href="#n"/><use href="#b"/><path d="M-21 40c4-6 12-9 21-9s17 3 21 9l2-7c-7-8-14-11-23-11s-16 3-23 11z" fill="#1f6b45"/></g>
+<g transform="translate(430)"><use href="#n"/><use href="#b"/><path d="M-22 60c-6-26 4-44 22-44s28 18 22 44c-4-16-8-26-22-26s-18 10-22 26z" fill="#e6ddcf"/></g>
+<g transform="translate(550)"><use href="#n"/><use href="#b"/><path d="M-17 40l6-6h22l6 6-4 2H-13z" fill="#e6ddcf"/></g>
+</svg>
+<h1>Mattarella bingo</h1>
+<p class="sub">Discorso di fine anno, 31 dicembre 2026 ore 20:30</p>
+</header>
+<main>
+<style>
+.pick{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;text-align:center;margin:14px 0 10px}
+.pick button{background:var(--deep);color:var(--marble);font-size:24px;height:48px}
+.big{font-size:22px}#num{width:5.2em;height:44px;font:inherit;text-align:center;color:var(--marble);background:var(--deep);border:0;border-radius:4px}#num:focus-visible{outline:3px solid #fff}
+#g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:var(--deep);padding:5px;border-radius:6px}
+#g button{aspect-ratio:1/1.08;padding:3px;background:var(--marble);color:var(--ink);font-size:clamp(13px,3.7vw,19px);display:grid;place-items:center;transition:background .15s}
+#g button[aria-pressed=true]{background:var(--green);color:#fff}
+#g button.win{box-shadow:inset 0 0 0 4px #fff}
+#msg{min-height:34px;text-align:center;margin:12px 0 8px;font-size:18px}
+#msg.on{font:700 26px/1.2 Cinzel,Georgia,serif}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act button{background:var(--marble);color:var(--ink)}
+.act button:last-child{background:var(--deep);color:var(--marble)}
+</style>
+<div class="pick"><button id="prev" aria-label="Cartella precedente">‹</button><label class="big">Cartella <input id="num" inputmode="numeric" maxlength="5" autocomplete="off"></label><button id="next" aria-label="Cartella successiva">›</button></div>
+<div id="g"></div>
+<p id="msg" role="status"></p>
+<div class="act"><button id="rnd">Cartella a caso</button><button id="clr">Togli i segni</button></div>
+</main>
+<footer>
+<style>footer{padding-block:28px 40px}h2{font-size:22px;margin-bottom:8px}footer p{margin:0 0 10px}</style>
+<h2>Come si gioca</h2>
+<p>Hai già una cartella a caso tra 99.999: scrivi il suo numero nei commenti. Per vedere quella di un altro, inserisci il suo numero in alto. Lo stesso numero dà la stessa cartella su ogni telefono.</p>
+<p>Tocca una casella quando senti la parola, o un riferimento chiaro al tema. Un secondo tocco la annulla.</p>
+<p>Quattro in fila, in colonna o in diagonale fanno quaterna. Tutte e sedici fanno tombola.</p>
+<p>Le caselle sono previsioni per gioco, non citazioni dal discorso.</p>
+</footer>
+<script>
+{
+// Tre fasce: quasi certe, probabili, colpi di fortuna. Ogni cartella ne pesca 6 + 6 + 4.
+const pools=[
+["Pace","Giovani","Futuro","Fiducia","Costitu&shy;zione","Libertà","Demo&shy;crazia","Ucraina","Auguri!","80 anni della Repubblica","Care concitta&shy;dine…","Responsa&shy;bilità"],
+["Europa","Medio Oriente","Lavoro","Morti sul lavoro","Sanità","Solidarietà","Coesione sociale","Volontari","Forze Armate","Il Papa","Donne del 1946","Violenza sulle donne","Diritti","Speranza","Dialogo","Costi&shy;tuente","Salari","Comunità"],
+["Natalità","Astensio&shy;nismo","Casa e affitti","Carceri","Clima","L’IA","Olimpiadi invernali","Social network","Cita uno scrittore","Cita un Presidente del passato","Una persona comune per nome","Italiani all’estero","Disarmare le parole","Accenna un sorriso","Si sistema i fogli","Qualcuno a tavola: «shhh!»","Cuba","Dura più di 15 minuti"]];
+const take=[6,6,4],$=i=>document.getElementById(i),KEY="mbingo1",MAX=99999;
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const mix=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const card=n=>{const r=rng(n*7919);return mix(pools.flatMap((p,i)=>mix(p,r).slice(0,take[i])),r)};
+const lines=[];
+for(let i=0;i<4;i++){lines.push([0,1,2,3].map(k=>i*4+k),[0,1,2,3].map(k=>k*4+i))}
+lines.push([0,5,10,15],[3,6,9,12]);
+let st={n:1+Math.floor(Math.random()*MAX),m:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.n>=1&&s.n<=MAX&&s.m)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const marks=()=>st.m[st.n]||(st.m[st.n]=[]);
+const status=()=>{
+ const m=marks(),w=lines.filter(l=>l.every(i=>m.includes(i))),hit=new Set(w.flat());
+ [...$("g").children].forEach((b,i)=>{b.setAttribute("aria-pressed",m.includes(i));b.classList.toggle("win",hit.has(i))});
+ const t=m.length===16?"Tombola!":w.length>1?w.length+" quaterne!":w.length?"Quaterna!":"";
+ $("msg").className=t?"on":"";
+ $("msg").textContent=t||(m.length?m.length+" su 16":"Tocca le caselle durante il discorso");
+};
+const draw=()=>{
+ $("num").value=st.n;
+ $("g").innerHTML=card(st.n).map((t,i)=>`<button id="c${i}" data-i="${i}">${t}</button>`).join("");
+ status();save();
+};
+const go=n=>{st.n=(n-1+MAX)%MAX+1;draw()};
+$("g").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,m=marks(),k=m.indexOf(i);k<0?m.push(i):m.splice(k,1);status();save()};
+$("prev").onclick=()=>go(st.n-1);
+$("next").onclick=()=>go(st.n+1);
+$("rnd").onclick=()=>{let n;do n=1+Math.floor(Math.random()*MAX);while(n===st.n);go(n)};
+$("num").onchange=()=>{const n=parseInt($("num").value,10);n>=1&&n<=MAX?go(n):$("num").value=st.n};
+$("num").onkeydown=e=>{if(e.key==="Enter")$("num").blur()};
+$("clr").onclick=()=>{st.m[st.n]=[];status();save()};
+draw();
+}
+</script>
+</body>
+</html>
