@@ -67,6 +67,7 @@ h1{font-size:clamp(32px,8vw,48px);padding:18px 16px 4px}
 <p>Tocca una casella quando senti la parola, o un riferimento chiaro al tema. Un secondo tocco la annulla.</p>
 <p>Quattro in fila, in colonna o in diagonale fanno quaterna. Tutte e sedici fanno tombola.</p>
 <p>Sono solo pronostici: se Mattarella ci sorprende, tanto meglio. Nessun Presidente è stato consultato per fare queste cartelle.</p>
+<p>Contiamo visite e caselle toccate, in forma anonima.</p>
 </footer>
 <script>
 {
@@ -99,7 +100,26 @@ const draw=()=>{
  status();save();
 };
 const go=n=>{st.n=(n-1+MAX)%MAX+1;draw()};
-$("g").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,m=marks(),k=m.indexOf(i);k<0?m.push(i):m.splice(k,1);status();save()};
+// Statistiche anonime (GoatCounter): ogni voce una volta sola per cartella, divise tra prima e dopo l'inizio del discorso.
+const START=Date.parse("2026-12-31T20:30:00+01:00"),SENT="mbingo1s";
+let sent={};
+try{sent=JSON.parse(localStorage.getItem(SENT))||{}}catch(e){}
+const stat=(n,what,timed)=>{
+ const d=Date.now()-START,k=(d<0?"prova/":"diretta/")+what,s=sent[n]||(sent[n]=[]);
+ if(s.includes(k)||!window.goatcounter||!window.goatcounter.count)return;
+ s.push(k);
+ try{localStorage.setItem(SENT,JSON.stringify(sent))}catch(e){}
+ const min=Math.floor(d/6e4),path=k+(timed&&d>=0?"/minuto-"+(min>60?"oltre-60":String(min).padStart(2,"0")):"");
+ window.goatcounter.count({path,title:path,event:true});
+};
+const track=(n,i)=>{
+ const m=st.m[n]||[];
+ if(!m.includes(i))return;
+ stat(n,"parola/"+card(n)[i].replace(/&shy;/g,""));
+ if(lines.some(l=>l.every(j=>m.includes(j))))stat(n,"quaterna",true);
+ if(m.length===16)stat(n,"tombola",true);
+};
+$("g").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,m=marks(),k=m.indexOf(i);k<0?m.push(i):m.splice(k,1);status();save();if(k<0){const n=st.n;setTimeout(()=>track(n,i),2000)}};
 $("prev").onclick=()=>go(st.n-1);
 $("next").onclick=()=>go(st.n+1);
 $("rnd").onclick=()=>{let n;do n=1+Math.floor(Math.random()*MAX);while(n===st.n);go(n)};
@@ -109,5 +129,7 @@ $("clr").onclick=()=>{st.m[st.n]=[];status();save()};
 draw();
 }
 </script>
+<script data-goatcounter="https://bingomat.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
